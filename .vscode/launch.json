@@ -1,0 +1,11 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "flutter_demo",
+      "request": "launch",
+      "type": "dart",
+      "args": ["--web-hostname=127.0.0.1", "--web-port=8080"]
+    }
+  ]
+}
