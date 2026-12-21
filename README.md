@@ -28,7 +28,7 @@
 <details>
 <summary>全機能ウォークスルー動画を見る（受付・座席変更・上限警告・顧客詳細・特例/ロス一括確定）</summary>
 
-https://github.com/user-attachments/assets/b564cb22-a940-4bb1-9fce-2e73ab81de00
+https://github.com/user-attachments/assets/0408e70a-1cff-45d4-96c1-402f3ffd8250
 
 </details>
 
