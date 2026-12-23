@@ -49,8 +49,10 @@ flowchart LR
     SCR01 -- "閲覧モードで座席タップ<br/>引数: seatId" --> SCR02[SCR-02: 顧客詳細画面]
     SCR02 -- "戻る操作<br/>共通リポジトリ経由で即時同期" --> SCR01
     
-    SCR01 -- "閲覧モード: 任意の在庫カードタップ<br/>配布モード: 選択中サービスの在庫カードタップ<br/>引数: serviceKey, initialZone" --> SCR03[SCR-03: 特例・ロス管理ダイアログ]
+    SCR01 -- "閲覧モード: 任意の在庫カードタップ<br/>引数: serviceKey, initialZone" --> SCR03[SCR-03: 特例・ロス管理ダイアログ]
+    SCR01 -- "配布モード: 選択中サービスの在庫カードタップ<br/>引数: serviceKey, initialZone" --> SCR03
     SCR03 -- "確定して閉じる / 破棄確認後に閉じる<br/>在庫・特例カウントを即時同期" --> SCR01
+
 ```
 
 ---
