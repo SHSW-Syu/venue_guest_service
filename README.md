@@ -4,12 +4,12 @@
 
 ![Flutter](https://img.shields.io/badge/Flutter-3.x-02569B?logo=flutter)
 ![Dart](https://img.shields.io/badge/Dart-3.14.0-0175C2?logo=dart)
-![Target](https://img.shields.io/badge/Target-iPad_Portrait_Adaptive-black?logo=apple)
+![Target](https://img.shields.io/badge/Target-iPad_mini_Portrait-black?logo=apple)
 ![Storage](https://img.shields.io/badge/Storage-SQLite_Offline-success)
 
 ## プロジェクト概要
 
-大型の VIP 向けイベントや宴会場において、現場スタッフがタブレット 1 台で来場受付、クラス別サービス配布、個別手配と注意事項の確認、特例配布および在庫ロス管理を完結できる業務支援アプリケーションです。
+大型の VIP 向けイベントや宴会場において、現場スタッフが iPad mini 縦画面のタブレット 1 台で来場受付、クラス別サービス配布、個別手配と注意事項の確認、特例配布および在庫ロス管理を完結できる業務支援アプリケーションです。
 
 客室乗務における限られた時間と空間での誤配布防止やきめ細かな顧客対応のノウハウを会場運営に応用しています。iPad mini 縦画面を基準設計としつつ、画面幅や将来的な大規模会場レイアウトにも追従できる DB 駆動の座席レイアウト描画を採用しました。サーバー不要の完全オフライン環境で動作し、SQLite によるローカル永続化と全席満席のデモデータを内蔵しています。さらにワンタップで実行できるデータ初期化機能を備えており、アプリ起動直後から何度でも現場オペレーションの全フローを体験できます。
 
@@ -31,7 +31,6 @@
 https://github.com/user-attachments/assets/0408e70a-1cff-45d4-96c1-402f3ffd8250
 
 </details>
-
 
 ### 主要 3 画面の構成
 
@@ -86,7 +85,7 @@ https://github.com/user-attachments/assets/0408e70a-1cff-45d4-96c1-402f3ffd8250
 
 | カテゴリ | 採用技術・パッケージ | 備考 |
 | :--- | :--- | :--- |
-| **フレームワーク / 言語** | Flutter / Dart `^3.14.0` | iPad 縦画面基準のレスポンシブ対応 |
+| **フレームワーク / 言語** | Flutter / Dart `^3.14.0` | iPadOS（iPad mini 縦画面専用最適化） |
 | **状態管理・DI** | Flutter 標準 `ChangeNotifier` とコンストラクタ注入 | 外部状態管理パッケージ非依存による透明な依存関係 |
 | **ローカルデータ永続化** | `sqflite` / `sqflite_common_ffi` / `path` | 完全オフライン動作と起動時満席デモデータ自動投入 |
 | **UI・アイコン** | `material_ui` / `flutter_svg` / `cupertino_icons` | `assets/icons/` のカスタム SVG アイコンと実色パレット設計 |
@@ -99,16 +98,16 @@ UI 層を機能単位で凝集させる Feature-first と、データ・業務�
 ```mermaid
 flowchart LR
     subgraph UI["UI Layer"]
-        SCR["Screens & Widgets\nmatrix / profile / inventory / core"]
-        VM["Feature ViewModels\nMatrix / Profile / InventoryAdjust"]
+        SCR["Screens & Widgets<br/>matrix / profile / inventory / core"]
+        VM["Feature ViewModels<br/>Matrix / Profile / InventoryAdjust"]
     end
     subgraph Data["Data Layer"]
-        Repo["VenueRepository\nメモリ直読キャッシュとDB直列書込"]
-        Ledger["VenueInventoryLedger\n在庫・上限・エリア権限台帳"]
-        DB["VenueDataSource\nSQLite / InMemory 切替可能"]
+        Repo["VenueRepository<br/>メモリ直読キャッシュとDB直列書込"]
+        Ledger["VenueInventoryLedger<br/>在庫・上限・エリア権限台帳"]
+        DB["VenueDataSource<br/>SQLite / InMemory 切替可能"]
     end
     subgraph Domain["Domain Layer"]
-        Model["Domain Models\nMembershipTier / CustomerArrangement 等"]
+        Model["Domain Models<br/>MembershipTier / CustomerArrangement 等"]
     end
 
     SCR <--> VM
@@ -127,7 +126,7 @@ flowchart LR
 1. **SSOT と一時状態の分離およびメモリ直読キャッシュ設計**
    全画面で共有する顧客台帳、在庫、配布履歴は `VenueRepository` に集約し、操作モード、座席変更の 1 人目選択、特例とロスの未確定プレビュー状態といった画面固有の一時状態は各 `ViewModel` へ分離しています。UI 描画はメモリ上の台帳を即時参照しつつ、SQLite 永続化は内部の `_writeChain` により非同期直列実行することで、連続タップ時でもフレーム落ちしない高応答性を実現しています。
 2. **Design Token による色彩・文字サイズの体系化**
-   5 モード × 3 クラスが重なる高密度画面での色濁りを防ぐため、半透明ブレンドを原則禁止し AppColors の不透明実色のみで高コントラストを担保しています。同一色値でも業務役割が異なれば独立定数へ分離して改修時の波及を防ぎ、文字サイズも AppStyles の 6 段階スケールへ集約しています。
+   5 モード × 3 クラスが重なる高密度画面での色濁りを防ぐため、半透明ブレンドを原則禁止し `AppColors` の不透明実色のみで高コントラストを担保しています。同一色値でも業務役割が異なれば独立定数へ分離して改修時の波及を防ぎ、文字サイズも `AppStyles` の 6 段階スケールへ集約しています。
 3. **確認・通知プロンプトの一元管理とデータソース抽象化**
    全画面の確認ダイアログと警告通知の文言・時刻整形を `AppAlertPrompts` に集約し、操作体験を一貫させています。また `VenueDataSource` インターフェース配下に `SqliteVenueService` と `InMemoryVenueDataSource` を実装し、起動時フラグ `--dart-define=USE_MOCK=true` で即座に切り替え可能です。
 4. **DB 駆動の座席トポロジーとアダプティブ等比レイアウト**
@@ -152,6 +151,7 @@ flowchart LR
 | 02 | [画面遷移・モード制御設計書](docs/02_basic_design/screen_flow.md) | 画面遷移図、5 モード状態遷移、UI 制御マトリクス、イベント仕様 |
 | 03 | [システムアーキテクチャ設計書](docs/02_basic_design/architecture.md) | レイヤー構成、ディレクトリ分割基準、リアルタイム状態同期、ADR |
 | 04 | [データベース定義書](docs/02_basic_design/database.md) | SQLite 8 テーブル構成、ER 図、制約・インデックス、CRUD マトリクス |
+| 05 | [状態管理・コア業務ロジック詳細設計書](docs/03_detailed_design/state_and_logic.md) | 状態所有権マトリクス、在庫不変条件、非同期直列永続化、エラー処理仕様 |
 
 ---
 
@@ -161,7 +161,7 @@ flowchart LR
 
 ```bash
 # 1. リポジトリのクローンと依存パッケージの取得
-git clone <repository-url>
+git clone https://github.com/SHSW-Syu/venue_guest_service.git
 cd venue_guest_service
 flutter pub get
 
